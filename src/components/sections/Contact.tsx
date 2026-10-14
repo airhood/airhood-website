@@ -30,7 +30,7 @@ const Contact: React.FC = () => {
         {contacts.map((c) => (
           <div
             key={c.label}
-            className="flex items-center gap-4 bg-surface rounded-card p-6"
+            className="flex items-center gap-4 bg-surface rounded-card p-6 min-w-0"
           >
             <div className="w-11 h-11 rounded-card flex items-center justify-center bg-surface-2 text-muted flex-shrink-0">
               {c.icon}
@@ -39,8 +39,8 @@ const Contact: React.FC = () => {
               <p className="text-base text-muted mb-1">
                 {c.label}
               </p>
-              <p className="text-lg font-semibold text-text truncate">
-                {c.value}
+              <p className="text-base sm:text-lg font-semibold text-text break-words">
+                {c.value.split('@')[0]}@<wbr />{c.value.split('@')[1]}
               </p>
             </div>
             <button

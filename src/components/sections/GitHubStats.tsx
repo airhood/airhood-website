@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { FaGithub } from 'react-icons/fa';
 import Section from '../common/Section.tsx';
 import { useGitHubStats, ContributionDay } from '../../hooks/useGitHubStats.ts';
@@ -44,10 +44,17 @@ const Heatmap: React.FC<{ days: ContributionDay[] }> = ({ days }) => {
   const cells: (ContributionDay | null)[] = [...Array(firstDow).fill(null), ...days];
   const weeks = Math.ceil(cells.length / 7);
 
+  // 좁은 화면에서는 칸 크기(10px)를 지키고 가로로 스크롤 — 처음에는 가장 최근(오른쪽 끝)이 보이게
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+  }, [weeks]);
+
   return (
+    <div ref={scrollRef} className="overflow-x-auto pb-1">
     <div
-      className="grid grid-flow-col grid-rows-7 gap-1"
-      style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))` }}
+      className="grid grid-flow-col grid-rows-7 gap-1 min-w-max sm:min-w-0"
+      style={{ gridTemplateColumns: `repeat(${weeks}, minmax(10px, 1fr))` }}
     >
       {cells.map((d, i) =>
         d ? (
@@ -67,6 +74,7 @@ const Heatmap: React.FC<{ days: ContributionDay[] }> = ({ days }) => {
           <div key={`pad-${i}`} />
         )
       )}
+    </div>
     </div>
   );
 };

@@ -261,7 +261,7 @@ const ProjectDetail: React.FC = () => {
             {project.essay.map((para, i) => (
               <p
                 key={i}
-                className="font-ko leading-9 text-justify text-lg text-text"
+                className="font-ko leading-9 text-left md:text-justify text-lg text-text"
               >
                 {para}
               </p>
