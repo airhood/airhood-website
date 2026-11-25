@@ -41,6 +41,24 @@ export const techStacks: TechStack[] = [
 // Projects + Studies 통합 — 소프트웨어 프로젝트와 대회/연구 출품작을 하나로 관리
 export const projects: Project[] = [
   {
+    slug: 'high-temperature-equilibrium-constant',
+    title: '기체 분자 수 변화와 분자 구조를 이용한 고온 평형상수 보정',
+    date: '2026',
+    type: 'research',
+    description: 'ΔH°와 ΔS°를 25°C 값으로 고정한 평형상수 계산이 어느 온도부터 틀어지는지 분석하고, 기체 분자 수 변화와 분자 구조만으로 고온 평형상수의 오차를 예측·보정하는 방법을 제안하는 탐구',
+    tags: ['Chemistry', 'Thermodynamics', 'Physical Chemistry'],
+    pdf: '/reports/high-temperature-equilibrium-constant.pdf',
+  },
+  {
+    slug: 'elementwise-nonlinear-matrix-rank',
+    title: '원소별 비선형 변환에 따른 행렬의 랭크와 특잇값 구조 변화',
+    date: '2026',
+    type: 'research',
+    description: '행렬의 각 원소에 비선형 함수를 적용했을 때 랭크가 어떤 조건에서 증가하는지, 새로 생긴 독립 방향의 특잇값은 어떻게 변하는지 분석하고, Transformer의 Softmax Attention에서 대수적 랭크와 수치적 랭크의 차이를 확인하는 탐구',
+    tags: ['Linear Algebra', 'Mathematics', 'SVD'],
+    pdf: '/reports/elementwise-nonlinear-matrix-rank.pdf',
+  },
+  {
     slug: 'vla-drone',
     title: 'VLA 분산 추론 기반 재난대응 로봇팔-드론 시스템',
     organization: 'R&E',
