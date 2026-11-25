@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import { BrowserRouter, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import Header from './components/layout/Header.tsx';
 import Footer from './components/layout/Footer.tsx';
@@ -11,17 +11,52 @@ import Apps from './pages/Apps.tsx';
 import { pageTransition } from './lib/motion.ts';
 import './styles/globals.css';
 
+// 뒤로/앞으로 가기(POP)는 떠나기 전 스크롤 위치로, 새 이동(PUSH)은 맨 위로.
+// 이전 페이지가 사라진 뒤 새 페이지가 마운트된 시점에 처리해야 문서 높이가 확보된 상태다.
+const scrollByKey = new Map<string, number>();
+const shown = { key: '' };
+
+const ScrollManager: React.FC = () => {
+  const { key, hash } = useLocation();
+  const type = useNavigationType();
+
+  useLayoutEffect(() => {
+    shown.key = key;
+    if (hash) return;
+    const target = type === 'POP' ? scrollByKey.get(key) ?? 0 : 0;
+    window.scrollTo({ top: target, left: 0, behavior: 'instant' as ScrollBehavior });
+    if (!target) return;
+    // 이미지 등이 늦게 로드되어 높이가 모자라면 몇 프레임 더 맞춘다
+    let tries = 0;
+    let raf = requestAnimationFrame(function fix() {
+      if (Math.abs(window.scrollY - target) > 1 && tries++ < 30) {
+        window.scrollTo({ top: target, left: 0, behavior: 'instant' as ScrollBehavior });
+        raf = requestAnimationFrame(fix);
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [key, hash, type]);
+
+  return null;
+};
+
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
+  const currentKey = useRef(location.key);
+  currentKey.current = location.key;
+
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual';
+    const save = () => {
+      // 전환 중(이전 페이지가 사라지며 높이가 줄어드는 중)에는 저장하지 않는다
+      if (shown.key === currentKey.current) scrollByKey.set(shown.key, window.scrollY);
+    };
+    window.addEventListener('scroll', save, { passive: true });
+    return () => window.removeEventListener('scroll', save);
+  }, []);
 
   return (
-    // 스크롤 초기화는 이전 페이지가 완전히 사라진 뒤에 — 사라지는 중에 위로 튀면 순간이동처럼 보인다
-    <AnimatePresence
-      mode="wait"
-      onExitComplete={() => {
-        if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-      }}
-    >
+    <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
         initial="initial"
@@ -29,6 +64,7 @@ const AnimatedRoutes: React.FC = () => {
         exit="exit"
         variants={pageTransition}
       >
+        <ScrollManager />
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
