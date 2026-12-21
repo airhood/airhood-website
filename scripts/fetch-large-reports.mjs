@@ -10,10 +10,6 @@ const LARGE_ASSETS = [
     url: 'https://github.com/airhood/airhood-website/releases/download/reports/FTC.-.pdf',
     dest: 'public/reports/pullobot.pdf',
   },
-  {
-    url: 'https://github.com/airhood/airhood-website/releases/download/reports/VLA.-.pdf',
-    dest: 'public/reports/vla-drone.pdf',
-  },
 ];
 
 async function fetchAsset({ url, dest }) {
