@@ -41,6 +41,15 @@ export const techStacks: TechStack[] = [
 // Projects + Studies 통합 — 소프트웨어 프로젝트와 대회/연구 출품작을 하나로 관리
 export const projects: Project[] = [
   {
+    slug: 'rotating-body-friction-restitution',
+    title: '회전 가능한 물체에서 마찰 법칙과 반발계수의 적용 한계 분석',
+    date: '2026',
+    type: 'research',
+    description: '마찰 법칙과 반발계수가 회전할 수 있는 물체에서 어떤 조건에 성립하지 않는지 분석하고, 그 원인을 접선-수직 결합과 질량 분포를 나타내는 κ로 설명하는 탐구',
+    tags: ['Physics', 'Mechanics', 'Rigid Body'],
+    pdf: '/reports/rotating-body-friction-restitution.pdf',
+  },
+  {
     slug: 'high-temperature-equilibrium-constant',
     title: '기체 분자 수 변화와 분자 구조를 이용한 고온 평형상수 보정',
     date: '2026',
@@ -88,7 +97,6 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/delibot-lab',
     blogUrl: 'https://delibot-lab.vercel.app/blog',
     image: '/images/projects/delibot.png',
-    featured: true,
   },
   {
     slug: 'molecule-ai',
@@ -261,6 +269,7 @@ export const projects: Project[] = [
     code: { name: 'quoridor_ai.py', language: 'python', src: '/code/quoridor_ai.py' },
     pdf: '/reports/quoridor-ai.pdf',
     image: '/images/projects/quoridor-ai.png',
+    featured: true,
   },
   {
     slug: 'van-der-waals-equation',
@@ -330,6 +339,15 @@ export const projects: Project[] = [
     tags: ['AI', 'Signal Processing'],
     pdf: '/reports/water-leak-detection.pdf',
     image: '/images/projects/water-leak-detection.png',
+  },
+  {
+    slug: 'graph-coloring-problem',
+    title: '색칠 문제',
+    date: '2025',
+    type: 'research',
+    description: '여러 영역으로 나누어진 도형을 인접한 영역이 서로 다른 색이 되도록 칠하는 경우의 수를 그래프 색칠 문제로 바꾸고, 삭제-축소 이론을 이용한 재귀 알고리즘으로 계산하는 탐구',
+    tags: ['Graph Theory', 'Algorithm', 'Combinatorics'],
+    pdf: '/reports/graph-coloring-problem.pdf',
   },
   {
     slug: 'water-purifier-cock',
