@@ -256,7 +256,7 @@ const ProjectDetail: React.FC = () => {
       )}
 
       {project.essay && (
-        <div className="grid md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-12 items-start mb-20">
+        <div className={project.poster ? 'grid md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-12 items-start mb-20' : 'max-w-3xl mb-20'}>
           <article className="flex flex-col gap-7">
             {project.essay.map((para, i) => (
               <p
