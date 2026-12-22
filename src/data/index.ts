@@ -260,6 +260,16 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'vision-robot-policy-learning',
+    title: 'Vision 기반 로봇 행동 학습 및 Policy 제어',
+    date: '2026',
+    type: 'research',
+    description: '모방 학습 기반 로봇 조작에서 데이터의 양과 품질, 조명 변화, 데이터 증강, 모델(ACT, SmolVLA)이 성능에 미치는 영향을 같은 LeRobot 실제 과제로 통제하여 비교하는 연구',
+    tags: ['Imitation Learning', 'Robotics', 'Computer Vision'],
+    pdf: '/reports/pre-urp-vision-policy.pdf',
+    slides: ['/reports/pre-urp-vision-policy.pdf'],
+  },
+  {
     slug: 'quoridor-ai',
     title: 'Quoridor AI',
     date: '2026',
