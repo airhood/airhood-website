@@ -9,6 +9,7 @@ import { projects } from '../data/index.ts';
 const PdfViewer = lazy(() => import('../components/common/PdfViewer.tsx'));
 const SlideViewer = lazy(() => import('../components/common/SlideViewer.tsx'));
 const CodeViewer = lazy(() => import('../components/common/CodeViewer.tsx'));
+const QuoridorGame = lazy(() => import('../components/quoridor/QuoridorGame.tsx'));
 
 /** 소리 없는 짧은 영상 — 화면에 보이면 반복 재생, 벗어나면 멈춤. 누르면 멈춤/재생.
  *  '동작 줄이기' 설정이면 자동 재생하지 않고 기본 컨트롤을 보여 준다. */
@@ -379,6 +380,14 @@ const ProjectDetail: React.FC = () => {
           </span>
           <FaExternalLinkAlt size={13} className="text-muted" />
         </a>
+      )}
+
+      {project.game === 'quoridor' && (
+        <Suspense fallback={<p className="text-sm text-muted py-16">불러오는 중...</p>}>
+          <div className="mb-16">
+            <QuoridorGame />
+          </div>
+        </Suspense>
       )}
 
       {project.code && (

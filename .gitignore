@@ -90,3 +90,6 @@ typings/
 # 대용량 보고서 PDF — GitHub Release에서 빌드 시 자동 다운로드됨 (scripts/fetch-large-reports.mjs)
 public/reports/pullobot.pdf
 public/reports/vla-drone.pdf
+
+# 브라우저에서 파이썬을 돌리는 Pyodide — 개발/빌드 시 node_modules 에서 복사 (scripts/copy-pyodide.mjs)
+public/pyodide

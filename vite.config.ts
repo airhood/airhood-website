@@ -12,4 +12,6 @@ export default defineConfig({
   build: {
     outDir: 'build',
   },
+  worker: { format: 'es' },
+  optimizeDeps: { exclude: ['pyodide'] },
 });

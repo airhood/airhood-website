@@ -29,6 +29,7 @@ export interface Project {
   liveUrl?: string;
   blogUrl?: string;    // 개발 블로그 링크 ('Blog' 버튼)
   pdf?: string | string[];
+  game?: 'quoridor'; // 상세 상단의 AI 대전 화면 (브라우저에서 파이썬 실행)
   code?: { name: string; language: string; src: string }; // 소스코드 뷰어 (IDE 느낌)
   slides?: string[];   // pdf 중 PPT 자료인 파일 — 한 장씩 넘겨 보기 (나머지는 세로 연속 스크롤)
   highlights?: { value: string; label: string }[]; // 상세 상단 핵심 수치
